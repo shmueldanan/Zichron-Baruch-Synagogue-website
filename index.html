@@ -118,13 +118,22 @@ section{padding:90px 0}
 .note{text-align:center;color:#a9c9ce;margin-top:30px;font-size:15px}
 .note a{color:var(--orange2);text-decoration:underline}
 
-/* timeline */
-.tl{position:relative;max-width:780px;margin:auto;padding-right:40px}
-.tl::before{content:"";position:absolute;right:12px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--orange),var(--stone2) 70%,transparent);border-radius:3px}
-.ev{position:relative;margin-bottom:24px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 24px}
-.ev::before{content:"";position:absolute;right:-37px;top:22px;width:18px;height:18px;border-radius:50% 50% 4px 4px;background:var(--orange);box-shadow:0 0 0 5px var(--sand)}
-.ev b{font-family:'Rubik';color:var(--sea);font-size:20px}
-.ev p{color:var(--muted);font-size:16px}
+/* history (by126-style band with photo) */
+.history{background:var(--paper);padding:130px 0 100px}
+.hband{background:#f3e3c3;border-radius:30px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:0 56px 0 0;position:relative;overflow:visible}
+.hband::before{content:"";position:absolute;inset:0;border-radius:30px;background-image:var(--tilebg);background-size:72px;opacity:.16;filter:invert(.75) sepia(.5);pointer-events:none}
+.htext{position:relative;padding:56px 0}
+.htext .eyebrow{color:var(--orange);font-weight:700;font-size:15px;letter-spacing:1px}
+.htext h2{font-size:clamp(32px,4.6vw,48px);color:var(--sea);margin-bottom:12px}
+.htext .lead{font-size:18px;margin-bottom:26px;color:var(--ink)}
+.ms{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.ms .yr{flex:none;width:96px;padding:10px 6px;border-radius:30px 30px 8px 8px;background:var(--orange);color:#fff;font-family:'Rubik';font-weight:800;font-size:18px;text-align:center;line-height:1.15}
+.ms .yr small{display:block;font-family:Heebo;font-weight:500;font-size:12px;opacity:.9}
+.ms b{font-family:'Rubik';color:var(--sea);font-size:19px;display:block}
+.ms p{color:var(--muted);font-size:16px}
+.hphoto{position:relative;margin:-90px 0 -50px 40px;justify-self:center;width:100%;max-width:460px}
+.hphoto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% center;border-radius:50% 50% 16px 16px / 32% 32% 16px 16px;border:10px solid var(--stone);box-shadow:0 30px 60px rgba(15,76,92,.28)}
+.hphoto figcaption{position:absolute;bottom:22px;right:-14px;background:var(--sea);color:#fff;padding:8px 18px;border-radius:30px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
 
 /* donate band */
 .donate{background:var(--orange);color:#fff;position:relative;overflow:hidden;text-align:center}
@@ -163,7 +172,11 @@ footer nav a:hover{background:rgba(255,255,255,.08);color:var(--orange2)}
 .wa svg{width:32px;height:32px}
 
 @media (max-width:900px){
-  .hero .grid2,.newc,.about,.contact{grid-template-columns:1fr}
+  .hero .grid2,.newc,.about,.contact,.hband{grid-template-columns:1fr}
+  .hband{padding:0 24px 10px}
+  .hphoto{margin:-70px auto 0;max-width:340px;order:-1}
+  .htext{padding:10px 0 30px}
+  .history{padding-top:110px}
   .archwrap{max-width:330px}
   .burger{display:block}
   header nav{position:absolute;top:72px;right:0;left:0;background:var(--paper);display:none;box-shadow:0 10px 20px rgba(0,0,0,.1)}
@@ -300,17 +313,23 @@ footer nav a:hover{background:rgba(255,255,255,.08);color:var(--orange2)}
   </div>
 </section>
 
-<section id="history" style="background:var(--paper)">
+<section id="history" class="history">
   <div class="wrap">
-    <div class="title"><span class="eyebrow">ההיסטוריה שלנו</span><h2>מאז ועד היום</h2></div>
-    <div class="tl">
-      <div class="ev"><b>חסידות קומארנא</b><p>בית הכנסת נושא את שמו של ר׳ ברוך סופרין, מצאצאי משפחת סופרין ממנהיגי חסידות קומארנא, שנספה בשואה.</p></div>
-      <div class="ev"><b>שנות ה־50</b><p>הבניין שימש בין היתר כבית ספר, ובמקביל התפללו בו חסידי קומארנא והמתפללים מן השכונה.</p></div>
-      <div class="ev"><b>מאמצע שנות ה־90</b><p>עם עזיבת המתפללים נותר בית הכנסת נטוש במשך שנים.</p></div>
-      <div class="ev"><b>סגירה</b><p>בית הכנסת נסגר, וספרי התורה הושאלו לבית כנסת בפתח תקווה.</p></div>
-      <div class="ev"><b>פתיחה מחדש</b><p>בית הכנסת נפתח מחדש עם תפילת מנחה יומית בשתיים בצהריים, והקהילה שבה לפעול.</p></div>
+    <div class="hband">
+      <div class="htext">
+        <span class="eyebrow">ההיסטוריה שלנו</span>
+        <h2>מאז ועד היום</h2>
+        <p class="lead">סיפורו של בית כנסת קטן בשכונת נגה – מפליטי חסידות קומארנא ועד הקהילה של היום.</p>
+        <div class="ms"><span class="yr">1948</span><div><b>חסידות קומארנא</b><p>פליטי חסידות קומארנא הקימו את בית הכנסת, הנושא את שמו של ר׳ ברוך סופרין הי״ד, מצאצאי משפחת סופרין ממנהיגי חסידות קומארנא, שנספה בשואה.</p></div></div>
+        <div class="ms"><span class="yr">שנות<br>ה־90</span><div><b>חידוש הפעילות</b><p>בשלהי שנות ה־90 חידש אדם ברוך את פעילות בית הכנסת.</p></div></div>
+        <div class="ms"><span class="yr">2013</span><div><b>להחזיר עטרה ליושנה</b><p>אנשי השכונה התאגדו כדי להחזיר עטרה ליושנה, וחידשו את פעילות בית הכנסת במתכונתו הנוכחית.</p></div></div>
+        <a class="btn fill" href="#contact" style="margin-top:8px">בואו לבקר אותנו</a>
+      </div>
+      <figure class="hphoto">
+        <img src="images/history-entrance.jpg" alt="הכניסה לבית הכנסת זכרון ברוך ברחוב ניצנה, עם השלט על הדלת">
+        <figcaption>הכניסה לבית הכנסת · ניצנה 11</figcaption>
+      </figure>
     </div>
-    <p class="note" style="color:var(--muted)">מקורות: תל־אביב־פדיה, המועצה הדתית תל אביב־יפו</p>
   </div>
 </section>
 
